@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Streams | Real-Time Stellar Payments</title>
+    <meta name="description" content="Manage and visualize your real-time payment streams on the Stellar network.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="glow-orb" style="top: -10%; left: -10%;"></div>
+    <div class="glow-orb" style="bottom: -10%; right: -10%; background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);"></div>
+
+    <div class="dashboard-layout">
+        <aside>
+            <div class="logo-area">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">Cosmic</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active">Dashboard</a></li>
+                    <li><a href="#" class="nav-link">My Streams</a></li>
+                    <li><a href="#" class="nav-link">Wallet</a></li>
+                    <li><a href="#" class="nav-link">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <div class="header-row">
+                <h1>Overview</h1>
+                <div class="wallet-status disconnected" id="walletStatus">
+                    <span id="walletText">Connect Stellar Wallet</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Outflow</div>
+                    <div class="stat-value">4,250 XLM</div>
+                    <div class="stat-trend">+12.5% this month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Streams</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-trend">2 pending approval</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Stardust Velocity</div>
+                    <div class="stat-value">0.45 XLM/s</div>
+                    <div class="stat-trend">Stable</div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Active Streams</h2>
+                <button class="btn-primary" id="newStreamBtn">Launch New Stream</button>
+            </div>
+
+            <div class="streams-grid" id="streamsContainer">
+                <!-- Streams will be injected here -->
+            </div>
+
+            <div class="section-title" style="margin-top: 4rem;">
+                <h2>Transaction History</h2>
+            </div>
+            <table class="transaction-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Hash</th>
+                        <th>Amount</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="txHistory">
+                    <!-- Transactions will be injected here -->
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2 style="margin-bottom: 2rem;">Initiate Cosmic Stream</h2>
+            <form id="streamForm">
+                <div class="form-group">
+                    <label>Recipient Address</label>
+                    <input type="text" placeholder="G..." required>
+                </div>
+                <div class="form-group">
+                    <label>Total Amount (XLM)</label>
+                    <input type="number" placeholder="100.00" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration (Seconds)</label>
+                    <input type="number" placeholder="3600" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Create Stream</button>
+                    <button type="button" class="btn-outline" id="closeModal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stellar SDK from CDN for quick start -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/10.4.1/stellar-sdk.min.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="stellar-utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
